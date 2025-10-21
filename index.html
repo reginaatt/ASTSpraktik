@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Data Peserta Pemilu</title>
+</head>
+<body>
+  <h2>Data Peserta Pemilu</h2>
+  
+  <table border="1" cellspacing="0" cellpadding="5">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>Umur</th>
+        <th>Status</th>
+        <th>Hak Pilih</th>
+      </tr>
+    </thead>
+    <tbody id="tabelPeserta">
+    </tbody>
+  </table>
+
+  <script>
+    // Meminta jumlah peserta dari pengguna
+    let jumlahPeserta = parseInt(prompt("Masukkan jumlah peserta:"));
+
+    // Inisialisasi variabel untuk menampung isi tabel
+    let isiTabel = "";
+
+    // Loop sesuai jumlah peserta
+    for (let i = 1; i <= jumlahPeserta; i++) {
+      let nama = prompt("Masukkan nama peserta ke-" + i + ":");
+      let umur = parseInt(prompt("Masukkan umur " + nama + ":"));
+      let status = prompt("Masukkan status pernikahan (menikah/belum menikah) " + ":");
+
+      // Menentukan hak pilih
+      let hakPilih;
+
+      // Aturan:
+      // - Jika umur >= 17 (apa pun statusnya), dapat memilih
+      // - Jika umur >= 15 dan status menikah, dapat memilih
+      // - Selain itu, belum dapat memilih
+      if (umur >= 17) {
+        hakPilih = "Dapat memilih";
+      } else if (umur >= 15 && status.toLowerCase() === "menikah") {
+        hakPilih = "Dapat memilih";
+      } else {
+        hakPilih = "Belum dapat memilih";
+      }
+
+      // Tambahkan baris ke isi tabel
+      isiTabel += `
+        <tr>
+          <td>${i}</td>
+          <td>${nama}</td>
+          <td>${umur}</td>
+          <td>${status}</td>
+          <td>${hakPilih}</td>
+        </tr>
+      `;
+    }
+
+    // Menampilkan hasil ke dalam tabel HTML
+    document.getElementById("tabelPeserta").innerHTML = isiTabel;
+  </script>
+</body>
+</html>
